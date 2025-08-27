@@ -1,0 +1,28 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+scrape_configs:
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: "otel-collector"
+    static_configs:
+      - targets: ["otel-collector:8888"]
+
+  - job_name: "service-main"
+    static_configs:
+      - targets: ["service-main:8080"]
+
+  - job_name: "service-a"
+    static_configs:
+      - targets: ["service-a:8181"]
+
+  - job_name: "service-b"
+    static_configs:
+      - targets: ["service-b:8282"]
